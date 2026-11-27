@@ -1,4 +1,4 @@
-# Plantilla para Venta de Garage
+# Garage Sale Template
 
 Página de catálogo para vender tus cosas: fotos, precios, estado y consulta directa por WhatsApp. Los productos se cargan desde un Google Sheet, así que para cambiar algo no hace falta volver a publicar la página.
 
