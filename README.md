@@ -99,3 +99,7 @@ Sirve para tener una carpeta por producto en Drive y no copiar links a mano.
    - **Activar sincronización automática**: lo hace cada 10 minutos.
 5. Cómo elegir fotos: lo que está en la carpeta del producto se ve en la página; lo que está en `Archivado`, no. El archivo cuyo nombre empieza con `portada` va primero; el resto se ordena por nombre.
 6. Comparte la carpeta principal como "Cualquier persona con el link" (lector) para que las fotos se vean.
+
+## Licencia
+
+MIT: puedes usarla, cambiarla y compartirla libremente, manteniendo el aviso de autoría del archivo `LICENSE`.
