@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de links</title>
+<style>
+/*
+VOICE: herramienta simple y privada
+IDEA: escribes un nombre, sale el link listo para copiar
+PICTURE: el link generado, grande, con su botón de copiar
+COLOUR and TYPE: blanco, tinta, verde sobrio de la venta; system-ui
+LAYOUT: una columna centrada
+*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#666,#a3a3a3);--line:light-dark(#dcdcdc,#2e2f33);--chip:light-dark(#f4f4f2,#1b1c1f);--acc:light-dark(#2e6b4f,#7fc8a2);--on:light-dark(#fff,#111214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:clamp(24px,5vw,56px) 16px}
+.logo{width:48px;height:48px;border-radius:14px;background:#2e6b4f;color:#f6efe2;display:flex;align-items:center;justify-content:center;font:900 18px/1 ui-rounded,system-ui,sans-serif;margin-bottom:16px}.logo i{font-style:normal;color:#ffd9a8}
+h1{font-size:32px;line-height:1.1;margin:0 0 8px}
+p{color:var(--soft);margin:0 0 20px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+input:focus{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.out{margin-top:20px;background:var(--chip);border-radius:14px;padding:16px}
+.out small{color:var(--soft);display:block;margin-bottom:6px}
+.link{font:600 17px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
+.code{display:inline-block;margin-top:8px;font-size:14px;color:var(--soft)}
+button{margin-top:14px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--acc);color:var(--on);font:800 16px system-ui,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+ol{color:var(--soft);padding-left:20px;margin:28px 0 0}li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" aria-hidden="true">VG</div>
+  <h1>Link personal</h1>
+  <p>Escribe el nombre tal como lo pusiste en la columna PARA del Sheet. Mayúsculas y tildes no importan.</p>
+  <label for="n">Nombre</label>
+  <input id="n" autocomplete="off" placeholder="Ej: Marta" value="Marta">
+  <div class="out" aria-live="polite">
+    <small>Link para compartir</small>
+    <div class="link" id="link"></div>
+    <span class="code" id="code"></span>
+    <button type="button" id="copy">Copiar link</button>
+  </div>
+  <ol>
+    <li>En el Sheet, columna <b>PARA</b>: escribe el nombre en cada producto que quieras mostrarle. Varios nombres, separados por coma.</li>
+    <li>Escribe ese mismo nombre aquí y copia el link.</li>
+    <li>Mándaselo. Verá solo sus productos, sin ningún aviso.</li>
+  </ol>
+</main>
+<script>
+{
+// Debe ser la MISMA palabra que pusiste en CONFIG.sal del index.html
+const SAL = 'cambia-esta-palabra:';
+// Si subes este archivo junto al index.html, el link se arma solo. Si no, escribe aquí la URL de tu página.
+const SITE = location.protocol.startsWith('http') ? new URL('./', location.href).href : 'https://TU-SITIO.netlify.app/';
+const norm = s => String(s || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function clave(nombre) {
+  let h = 2166136261; for (const c of SAL + norm(nombre)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return (h % 2176782336).toString(36).padStart(6, '0');
+}
+const n = document.getElementById('n'), link = document.getElementById('link'), code = document.getElementById('code'), copy = document.getElementById('copy');
+function upd() {
+  const v = n.value.trim();
+  link.textContent = v ? SITE + '?s=' + clave(v) : 'Escribe un nombre';
+  code.textContent = v ? `Código de "${v}": ${clave(v)}` : '';
+  copy.textContent = 'Copiar link'; copy.disabled = !v;
+}
+n.addEventListener('input', upd);
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(link.textContent); copy.textContent = '✓ Copiado'; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(link); getSelection().removeAllRanges(); getSelection().addRange(r); copy.textContent = 'Selecciónalo y cópialo'; }
+});
+upd();
+}
+</script>
+</body>
+</html>
